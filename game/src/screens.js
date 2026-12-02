@@ -100,7 +100,8 @@ export function drawGarage(ctx, view, cup, selectedCar) {
     statBar(ctx, box.x + 22, box.y + 162, 150, 'GRIP', car.grip, 7);
     statBar(ctx, box.x + 22, box.y + 184, 150, 'DRIFT', car.drift, 1);
     ctx.fillStyle = 'rgba(255,246,224,0.78)';
-    ctx.font = '500 12.5px "Segoe UI", sans-serif';
+    ctx.font = '500 13px "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
     wrapText(ctx, car.blurb, box.x + box.w / 2, box.y + 214, box.w - 28, 16);
   });
 
@@ -209,7 +210,7 @@ export function drawResults(ctx, view, race, rows, cup) {
   ctx.fillText('CUP STANDINGS', 140, 430);
   ctx.font = '600 16px "Segoe UI", sans-serif';
   cup.standings().forEach((row, i) => {
-    const y = 462 + i * 24;
+    const y = 452 + i * 22;
     ctx.fillStyle = row.name === 'You' ? GOLD : INK;
     ctx.fillText(`${i + 1}. ${row.name}`, 140, y);
     ctx.textAlign = 'right';
@@ -217,10 +218,10 @@ export function drawResults(ctx, view, race, rows, cup) {
     ctx.textAlign = 'left';
   });
 
-  ctx.fillStyle = 'rgba(255,246,224,0.85)';
+  ctx.fillStyle = 'rgba(30,22,12,0.85)';
   ctx.font = '600 15px "Segoe UI", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(playerRow.position === 1 ? 'A win on the salt. The field will chase harder next race.' : 'Brake earlier for the hairpins — the apex is where the time hides.', view.w / 2, 622);
+  ctx.fillText(playerRow.position === 1 ? 'A win on the salt. The field will chase harder next race.' : 'Brake earlier for the hairpins — the apex is where the time hides.', view.w / 2, 640);
 
   const b = RESULTS_BUTTON;
   ctx.fillStyle = '#c0392b';

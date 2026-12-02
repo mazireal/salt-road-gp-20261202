@@ -25,6 +25,7 @@ export function drawHud(ctx, race, cup, view) {
   // Top centre: lap counter and race clock.
   panel(ctx, view.w / 2 - 150, 14, 300, 54);
   ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff6e0';
   ctx.font = '800 30px "Segoe UI", sans-serif';
   ctx.fillText(`LAP ${Math.min(player.lap, race.laps)}/${race.laps}`, view.w / 2 - 62, 42);
   ctx.font = '600 20px "Segoe UI", sans-serif';
@@ -39,7 +40,7 @@ export function drawHud(ctx, race, cup, view) {
   ctx.fillText(`P${race.playerPosition}`, 28, 44);
   ctx.font = '600 15px "Segoe UI", sans-serif';
   ctx.fillStyle = 'rgba(255,246,224,0.7)';
-  ctx.fillText(`of ${race.cars.length} · ${race.track.def.name}`, 92, 46);
+  ctx.fillText(`of ${race.cars.length}`, 92, 46);
   const ranked = race.ranked();
   ctx.font = '600 15px "Segoe UI", sans-serif';
   ranked.forEach((car, i) => {
@@ -59,7 +60,7 @@ export function drawHud(ctx, race, cup, view) {
   ctx.textAlign = 'right';
   ctx.fillStyle = '#fff6e0';
   ctx.font = '800 52px "Segoe UI", sans-serif';
-  ctx.fillText(String(kmh), view.w - 86, view.h - 84);
+  ctx.fillText(String(kmh), view.w - 78, view.h - 84);
   ctx.font = '700 17px "Segoe UI", sans-serif';
   ctx.fillStyle = 'rgba(255,246,224,0.75)';
   ctx.fillText('km/h', view.w - 30, view.h - 84);
@@ -68,11 +69,11 @@ export function drawHud(ctx, race, cup, view) {
   ctx.lineWidth = 7;
   ctx.strokeStyle = 'rgba(255,246,224,0.2)';
   ctx.beginPath();
-  ctx.arc(view.w - 196, view.h - 70, 34, Math.PI * 0.75, Math.PI * 2.25);
+  ctx.arc(view.w - 208, view.h - 70, 30, Math.PI * 0.75, Math.PI * 2.25);
   ctx.stroke();
   ctx.strokeStyle = player.boosting ? '#ffa642' : '#ffd94d';
   ctx.beginPath();
-  ctx.arc(view.w - 196, view.h - 70, 34, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * ratio);
+  ctx.arc(view.w - 208, view.h - 70, 30, Math.PI * 0.75, Math.PI * 0.75 + Math.PI * 1.5 * ratio);
   ctx.stroke();
   // Nitro meter.
   ctx.fillStyle = 'rgba(255,246,224,0.2)';
@@ -95,7 +96,7 @@ export function drawHud(ctx, race, cup, view) {
   ctx.textAlign = 'center';
   ctx.font = '700 14px "Segoe UI", sans-serif';
   ctx.fillStyle = 'rgba(255,246,224,0.85)';
-  ctx.fillText(`SALT ROAD CUP · RACE ${cup.raceIndex + 1} OF 3`, view.w / 2, view.h - 18);
+  ctx.fillText(`SALT ROAD CUP · RACE ${cup.raceIndex + 1} OF 3 · ${race.track.def.name.toUpperCase()}`, view.w / 2, view.h - 18);
 
   ctx.restore();
 }
@@ -145,7 +146,7 @@ export function drawLights(ctx, race, view) {
   const { reds, green } = race.lights();
   if (race.phase !== 'lights' && race.time > 1.2) return;
   ctx.save();
-  panel(ctx, view.w / 2 - 110, 84, 220, 64);
+  panel(ctx, view.w / 2 - 110, 84, 220, 96);
   for (let i = 0; i < 3; i++) {
     ctx.fillStyle = green ? '#3ddc68' : i < reds ? '#e03a2e' : 'rgba(255,246,224,0.18)';
     ctx.beginPath();
@@ -155,6 +156,6 @@ export function drawLights(ctx, race, view) {
   ctx.fillStyle = '#fff6e0';
   ctx.font = '800 22px "Segoe UI", sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText(green ? 'GO!' : 'READY…', view.w / 2, 172);
+  ctx.fillText(green ? 'GO!' : 'READY…', view.w / 2, 160);
   ctx.restore();
 }

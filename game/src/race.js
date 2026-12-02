@@ -5,7 +5,7 @@
 import { CARS } from './cars.js';
 import { RIVALS, CUP_POINTS } from './rivals.js';
 import { makeCarState, updateProgress } from './physics.js';
-import { buildTrack, linePoint, TRACKS } from './tracks.js';
+import { buildTrack, linePoint, nearestSample, TRACKS } from './tracks.js';
 
 export class Cup {
   constructor() {
@@ -49,6 +49,8 @@ export function buildGrid(track, playerCarDef) {
       const car = makeCarState(playerCarDef, spot.x, spot.y, angle);
       car.isPlayer = true;
       car.driverName = 'You';
+      car.sample = nearestSample(track, spot.x, spot.y).index;
+      car.lastSample = car.sample;
       entries.push(car);
     } else {
       const rival = RIVALS[slot];
@@ -61,6 +63,8 @@ export function buildGrid(track, playerCarDef) {
       const car = makeCarState(def, spot.x, spot.y, angle);
       car.rival = rival;
       car.driverName = rival.name;
+      car.sample = nearestSample(track, spot.x, spot.y).index;
+      car.lastSample = car.sample;
       entries.push(car);
     }
   });

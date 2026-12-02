@@ -179,6 +179,8 @@ function render() {
 // Screenshot staging: build the scene once, render it, flag readiness.
 const shot = shotFromUrl();
 if (shot) {
+  const hint = document.getElementById('hint');
+  if (hint) hint.style.display = 'none';
   startRace();
   game.screen = stageShot(shot, game);
   if (game.screen === 'garage') game.selectedCar = game.cup.playerCar;

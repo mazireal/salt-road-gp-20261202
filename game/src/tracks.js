@@ -12,8 +12,9 @@ export const TRACKS = [
     tagline: 'A teardrop pan with one long hairpin — brake early or slide wide.',
     laps: 3,
     points: [
-      [0, -620], [420, -560], [700, -300], [720, 60], [560, 330], [300, 470],
-      [60, 560], [-240, 520], [-470, 330], [-560, 60], [-500, -260], [-300, -520],
+      [0, -1088], [646, -1020], [1122, -646], [1190, -136], [884, 306], [510, 425],
+      [561, 799], [136, 1020], [-442, 918], [-884, 510], [-1020, -68], [-714, -612],
+      [-374, -952],
     ],
   },
   {
@@ -22,9 +23,9 @@ export const TRACKS = [
     tagline: 'An S-bend causeway over the brine pools — rhythm beats raw speed.',
     laps: 3,
     points: [
-      [0, -640], [380, -600], [640, -380], [520, -120], [240, -60], [60, 120],
-      [180, 330], [480, 430], [420, 640], [60, 700], [-360, 640], [-620, 420],
-      [-560, 140], [-300, -40], [-380, -330], [-220, -580],
+      [0, -1088], [646, -1020], [1088, -646], [884, -204], [408, -102], [102, 204],
+      [306, 561], [816, 731], [714, 1088], [102, 1190], [-612, 1088], [-1054, 714],
+      [-952, 238], [-510, -68], [-646, -561], [-374, -986],
     ],
   },
   {
@@ -33,9 +34,9 @@ export const TRACKS = [
     tagline: 'A crescent sweep with a tight chicane at the dune gate.',
     laps: 3,
     points: [
-      [0, -660], [460, -560], [740, -240], [700, 180], [430, 420], [180, 330],
-      [40, 520], [-60, 700], [-420, 660], [-680, 380], [-660, -40], [-460, -380],
-      [-240, -600],
+      [0, -1122], [782, -952], [1258, -408], [1190, 306], [731, 714], [306, 561],
+      [68, 884], [-102, 1190], [-714, 1122], [-1156, 646], [-1122, -68], [-782, -646],
+      [-408, -1020],
     ],
   },
 ];
@@ -55,7 +56,7 @@ export function buildTrack(def) {
   const pts = def.points;
   const n = pts.length;
   const samples = [];
-  const perSegment = 26;
+  const perSegment = 40;
   for (let i = 0; i < n; i++) {
     const p0 = pts[(i - 1 + n) % n];
     const p1 = pts[i];
@@ -136,7 +137,7 @@ export function nearestSample(track, x, y, hint = -1) {
 // `side` extra units (positive = left of travel).
 export function linePoint(track, i, ahead, side = 0) {
   const m = track.samples.length;
-  const s = track.samples[(i + ahead) % m];
+  const s = track.samples[(((i + ahead) % m) + m) % m];
   const off = s.line + side;
   return {
     x: s.x + Math.cos(s.angle + Math.PI / 2) * off,
@@ -148,9 +149,10 @@ export function linePoint(track, i, ahead, side = 0) {
 // Slowest corner speed over the next `look` samples — the braking reference.
 export function brakingSpeed(track, i, look) {
   const m = track.samples.length;
+  const base = ((i % m) + m) % m;
   let slowest = 9999;
   for (let k = 0; k < look; k++) {
-    const v = track.samples[(i + k) % m].cornerSpeed;
+    const v = track.samples[(base + k) % m].cornerSpeed;
     if (v < slowest) slowest = v;
   }
   return slowest;
